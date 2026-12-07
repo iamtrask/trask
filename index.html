@@ -5,6 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Andrew Trask</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+      // Team self-exclusion (tools.openmined.org/exclude/): ?plausible_ignore=1
+      // sets Plausible's per-browser opt-out, =0 clears it, and &return=1 then
+      // goes back to the tools page (on the live site only). Writes only when a
+      // teammate asks for it. Must stay before the Plausible script.
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search), v = q.get('plausible_ignore'), ok = 1;
+          if (v !== '1' && v !== '0') return;
+          try {
+            if (v === '1') localStorage.setItem('plausible_ignore', 'true');
+            else localStorage.removeItem('plausible_ignore');
+          } catch (e) { ok = 0; }
+          if (q.get('return') === '1' && location.hostname === 'andrewtrask.ai') {
+            location.replace('https://tools.openmined.org/exclude/?done=' + location.hostname + '&v=' + v + '&ok=' + ok);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-Hs7IA-PhCnnQlK8Fxss5-.js"></script>
     <script>
